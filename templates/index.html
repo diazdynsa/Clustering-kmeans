@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ANALYTICS - MONO V1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f4f4f0; 
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Space Mono', monospace; 
+            color: #000;
+        }
+
+        /* Neo-Brutalism Header */
+        .brutal-header { background: #fff; border-bottom: 4px solid #000; padding-top: 40px; }
+        .title-glitch { font-size: clamp(2rem, 5vw, 3.5rem); text-transform: uppercase; text-shadow: 3px 3px 0px #ff003c; letter-spacing: -2px; }
+        .badge-brutal { background: #000; color: #fff; padding: 5px 12px; font-weight: bold; border: 2px solid #000; display: inline-block; font-size: 0.8rem; }
+        .barcode-box { width: 100px; height: 40px; background: repeating-linear-gradient(90deg, #000, #000 3px, transparent 3px, transparent 6px); }
+
+        /* Marquee */
+        .marquee-wrapper { background: #ffde00; border-top: 3px solid #000; overflow: hidden; white-space: nowrap; padding: 6px 0; }
+        .marquee-text { display: inline-block; font-weight: bold; animation: marquee 15s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+        /* Cards */
+        .brutal-card { background: #fff; border: 3px solid #000; border-radius: 0; box-shadow: 6px 6px 0px #000; transition: 0.1s; }
+        .brutal-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px #000; }
+
+        /* Inputs & Buttons */
+        .btn-brutal { background: #000; color: #fff; border: 3px solid #000; font-weight: 700; border-radius: 0; transition: 0.2s; }
+        .btn-brutal:hover { background: #ffde00; color: #000; }
+        .form-control { border: 2px solid #000; border-radius: 0; }
+        .form-control:focus { border-color: #000; box-shadow: 4px 4px 0px #ff003c; }
+
+        /* Loading Overlay */
+        #loading-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(244, 244, 240, 0.9); z-index: 9999;
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+        .loading-box { border: 4px solid #000; background: #fff; padding: 30px; box-shadow: 10px 10px 0px #000; text-align: center; }
+        .spinner-brutal { width: 50px; height: 50px; border: 6px solid #000; border-top-color: #ffde00; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Table */
+        .table-brutal { border: 2px solid #000; background: #fff; }
+        .table-brutal th { background: #000; color: #fff; border: 1px solid #000; }
+        .table-brutal td { border: 1px solid #000; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="loading-box">
+            <div class="spinner-brutal mx-auto"></div>
+            <h4 class="fw-bold mb-0">ANALYZING_CORE_DATA...</h4>
+        </div>
+    </div>
+
+    <div class="brutal-header mb-5">
+        <div class="container position-relative pb-4">
+            <div class="d-flex justify-content-between align-items-end">
+                <div>
+                    <span class="badge-brutal mb-2">AI MODULE • CLUSTERING V1.0</span>
+                    <h1 class="title-glitch fw-bold mb-0">DATA.SEGMENTATION_</h1>
+                </div>
+                <div class="d-none d-md-block text-end">
+                    <div class="barcode-box mb-1"></div>
+                    <small class="fw-bold">UNIT.SEC_024</small>
+                </div>
+            </div>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-text">
+                [+] RUNNING K-MEANS ENGINE [+] VISUALIZING_CLUSTERS [+] SIMULATING_NEURAL_MAP [+] FETCHING_STORE_DATA [+] 
+                [+] RUNNING K-MEANS ENGINE [+] VISUALIZING_CLUSTERS [+] SIMULATING_NEURAL_MAP [+] FETCHING_STORE_DATA [+]
+            </div>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row g-4 mb-5">
+            {% for label, val in [('TOTAL_DATA', stats.total), ('AVG_INCOME', stats.avg_income ~ 'K'), ('AVG_SPENDING', stats.avg_spending)] %}
+            <div class="col-md-4">
+                <div class="brutal-card p-4 text-center">
+                    <p class="small fw-bold mb-1">{{ label }}</p>
+                    <h2 class="fw-bold mb-0">{{ val }}</h2>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="brutal-card p-3 mb-4">
+                    <h5 class="fw-bold border-bottom border-dark border-2 pb-2 mb-3">CLUSTER_MAPPING</h5>
+                    <img src="{{ url_for('static', filename='scatter_plot.png') }}" class="img-fluid border border-dark border-2 w-100">
+                </div>
+                <div class="brutal-card p-3 mb-4">
+                    <h5 class="fw-bold border-bottom border-dark border-2 pb-2 mb-3">TREND_ANALYTICS</h5>
+                    <img src="{{ url_for('static', filename='line_plot.png') }}" class="img-fluid border border-dark border-2 w-100">
+                </div>
+                <div class="brutal-card p-3 bg-white">
+                    <h5 class="fw-bold mb-3">DATA_PREVIEW</h5>
+                    <div class="table-responsive">{{ table | safe }}</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="brutal-card p-4 sticky-top" style="top: 20px;">
+                    <h4 class="fw-bold border-bottom border-dark border-2 pb-2 mb-4">SIMULATION_</h4>
+                    <form method="POST" id="simForm">
+                        <div class="mb-3">
+                            <label class="fw-bold small">INCOME (k$)</label>
+                            <input type="number" name="income" class="form-control" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="fw-bold small">SPENDING_SCORE (1-100)</label>
+                            <input type="number" name="spending" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-brutal w-100 py-3">EXECUTE_ALGORITHM</button>
+                    </form>
+
+                    {% if sim_result %}
+                    <div id="result-box" class="mt-4 p-3 border border-dark border-3" style="background: #ffde00;">
+                        <p class="fw-bold small mb-1">DETECTION_RESULT:</p>
+                        <h3 class="fw-bold text-uppercase mb-1">[{{ sim_result.info.name }}]</h3>
+                        <p class="small mb-2">{{ sim_result.info.desc }}</p>
+                        <div class="border-top border-dark border-1 pt-2 fw-bold small">
+                            INPUT: {{ sim_result.income }}k | {{ sim_result.spending }} pts
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('simForm');
+        const loader = document.getElementById('loading-overlay');
+        const resultBox = document.getElementById('result-box');
+
+        // Tampilkan loading saat submit
+        form.addEventListener('submit', () => {
+            loader.style.display = 'flex';
+        });
+
+        // Scroll otomatis ke hasil jika ada
+        window.onload = () => {
+            if (resultBox) {
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        };
+    </script>
+</body>
+</html>
